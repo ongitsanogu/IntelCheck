@@ -1,0 +1,34 @@
+# Historical builds, prototypes and local tooling
+/IntelCheck-Local-Windows/
+/IntelCheck-Windows/
+/Release/
+/ictools*/
+/*.py
+/Verify.cs
+/*.png
+
+# Generated packages and build outputs
+/dist/
+/IntelCheck-Connected-Windows/Build/
+/IntelCheck-Connected-Windows/Privacy.*
+/IntelCheck-Connected-Windows/IntelCheck.ico
+*.exe
+*.zip
+*.dll
+*.pdb
+*.g.resources
+*.tmp
+*.bak
+
+# Local monitoring data, exports and signing material
+profile.dat*
+schedule.txt*
+*.sha1
+IntelCheck-*.txt
+.env*
+*.pfx
+*.p12
+*.pem
+*.key
+.vs/
+*.user

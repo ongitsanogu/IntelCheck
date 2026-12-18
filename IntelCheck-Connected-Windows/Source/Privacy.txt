@@ -1,0 +1,38 @@
+IntelCheck privacy notice
+Version 3.1 • 12 December 2026
+
+IntelCheck for Windows checks personal data you own or have permission to monitor. The app does not run its own online account system or send usage analytics to its developer.
+
+ONE-TIME CHECKS
+A one-time check uses the source you selected. The result stays in the check window and is excluded from saved findings, the watchlist and history. Adding an address to the watchlist is a separate choice. Email validation checks the supported format and a bundled IANA list of domain endings. It does not check delivery or ownership.
+
+SAVED DATA
+IntelCheck saves watch values, password fingerprints, labels, provider keys, notices, results, review steps and preferences in %LOCALAPPDATA%\IntelCheck\profile.dat. AES-256-GCM encrypts the profile with a fresh random key on each save and checks its integrity on load. Windows Data Protection (DPAPI) protects the key for the current Windows user. It also protects watch values and the provider key separately. Older Windows-protected profiles upgrade on first open. Earlier app versions cannot read the new format.
+
+The app must process inputs and briefly access readable values to check them. Password fields clear after submission. One-time email fields clear after valid submission and have no undo history. These protections do not hide typed emails from someone watching your screen, erase the Windows clipboard or isolate your data from all software running under your account.
+
+The separate schedule.txt stores pause and timer information. The optional app lock protects access through the interface and relies on Windows Hello. IntelCheck does not receive your PIN or biometric data. Background checks still run with the app locked.
+
+ONLINE CHECKS
+XposedOrNot receives the full email address in an HTTPS request URL. To keep addresses on your device, select Local files in Settings before checking. For each password, IntelCheck compares a hash locally with a padded result from Pwned Passwords. The request sends only the first five hexadecimal characters of its SHA-1 hash. IntelCheck saves a protected fingerprint only for a watched password. Use a label that does not contain your password.
+
+For services, IntelCheck downloads the Have I Been Pwned breach catalog and compares domains locally. Phone checks use local notices unless you enable online phone checks with your own key. When enabled in online mode, Have I Been Pwned receives your number and key. Phone coverage is limited to historical records. A watch item may be checked again when scheduled, on request or after a retry.
+
+Providers receive connection information such as your IP address and may process requests under their own privacy policies. A provider may have no record even when an incident occurred. A catalog entry or local text mention does not prove a specific account was involved.
+
+LOCAL MODE
+Scans read selected local files and saved notices without sending queries to online providers. Opening a provider link launches your browser. External sites process those visits separately.
+
+RETENTION AND DELETION
+IntelCheck retains up to ten scan summaries and the most recent report. By default, saved findings and watch items stay until removed. You can enable automatic deletion after 7, 30 or 90 days for reviewed findings and scan records. Older reviewed records without a review date use their first-seen date. An unchanged source may produce a new finding after deletion. Scheduled cleanup runs while monitoring is available or at the next launch.
+
+Remove a watch item with its linked records or use Privacy Center to delete findings, clear history, remove a key or delete your entire profile. Independent manual notices, local files, exports, backups and data already sent to third parties are not removed by deleting a watch item. Deleting your profile does not erase source files, exported reports, backups or external providers' records.
+
+EXPORTS
+Text exports are unencrypted. People who can access them can read incident names, recovery progress and dates. Choose a private location.
+
+PROVIDER INFORMATION
+https://xposedornot.com/api_doc
+https://haveibeenpwned.com/API/v3
+Have I Been Pwned breach records are summarized under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+https://data.iana.org/TLD/tlds-alpha-by-domain.txt
