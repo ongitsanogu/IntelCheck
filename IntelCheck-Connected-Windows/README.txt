@@ -1,8 +1,10 @@
-IntelCheck for Windows 3.1
+IntelCheck for Windows 3.2
 Windows x64 • .NET Framework 4.8 • Windows 11 for the optional Windows Hello app lock
 
 INSTALL OR UPDATE
 Quit IntelCheck from the tray first. Run IntelCheck-Setup.exe. It contains the entire app and updates the per-user installation in %LOCALAPPDATA%\Programs\IntelCheck. It reuses your Windows-account-encrypted profile. Setup checks the existing version, stages files before replacement and rolls back if a replacement fails. It does not need admin rights or an update server.
+
+From version 3.2, open Settings to check for updates or change automatic checks. Online mode checks GitHub daily while the window is open and unlocked. Choose Download and install to verify and launch setup. Local files mode pauses checks. Manual downloads are at https://github.com/ongitsanogu/IntelCheck/releases/latest.
 
 For portable use, extract the ZIP and open IntelCheck.exe beside IntelCheck.Tray.exe. The installed and portable versions share the same user profile. Run just one version at a time. Update the installed version before using the portable version if you launch IntelCheck at sign-in.
 

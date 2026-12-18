@@ -108,6 +108,9 @@ public static class Setup {
             string action = File.Exists(exe) ? "Update" : "Install";
             if (MessageBox.Show(action + " IntelCheck " + Version.ToString(3) + " for this Windows account?\n\n" + dest +
                 "\n\nYour existing watchlist and settings will be kept.", title, MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK) return;
+            // Give the previous UI and tray a moment to release their single-instance locks.
+            for (int retry = 0; retry < 20 && (Running(@"Local\IntelCheck.Personal") ||
+                Running(@"Local\IntelCheck.Personal.Tray.v1")); retry++) Thread.Sleep(100);
             while (Running(@"Local\IntelCheck.Personal") || Running(@"Local\IntelCheck.Personal.Tray.v1")) {
                 if (MessageBox.Show("Choose Quit from the IntelCheck tray menu, then select Retry.", title,
                     MessageBoxButtons.RetryCancel, MessageBoxIcon.Information) != DialogResult.Retry) return;

@@ -1,5 +1,5 @@
 IntelCheck privacy notice
-Version 3.1 • 12 December 2026
+Version 3.2 • 12 December 2026
 
 IntelCheck for Windows checks personal data you own or have permission to monitor. The app does not run its own online account system or send usage analytics to its developer.
 
@@ -19,6 +19,9 @@ XposedOrNot receives the full email address in an HTTPS request URL. To keep add
 For services, IntelCheck downloads the Have I Been Pwned breach catalog and compares domains locally. Phone checks use local notices unless you enable online phone checks with your own key. When enabled in online mode, Have I Been Pwned receives your number and key. Phone coverage is limited to historical records. A watch item may be checked again when scheduled, on request or after a retry.
 
 Providers receive connection information such as your IP address and may process requests under their own privacy policies. A provider may have no record even when an incident occurred. A catalog entry or local text mention does not prove a specific account was involved.
+
+SOFTWARE UPDATES
+In online mode, IntelCheck checks GitHub for the latest release once a day while the window is open and unlocked. You can disable automatic checks or check manually in Settings. GitHub receives connection information such as your IP address and app version. These requests exclude watch items and scan results. The last check time, available version and update preference are saved in the encrypted profile. Setup downloads only after confirmation. Local files mode pauses update checks and downloads. View releases opens your browser.
 
 LOCAL MODE
 Scans read selected local files and saved notices without sending queries to online providers. Opening a provider link launches your browser. External sites process those visits separately.

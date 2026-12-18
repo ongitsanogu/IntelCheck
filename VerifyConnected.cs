@@ -235,13 +235,14 @@ partial class Verify {
   Console.WriteLine("PASS: 4 provider routes, identifier and key handling, unavailable responses, retries and live appearance switching.");
  }
  [STAThread]static void Main(string[] args){try{
+  if(args.Contains("--verify-update")){VerifyPublishedUpdate();return;}
   data=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString())).FullName;
   Environment.SetEnvironmentVariable("INTELCHECK_DATA_DIR",data);
   var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};w=new Studio();d=(Profile)typeof(Studio).GetField("d",F).GetValue(w);d.Quiet=true;
   // Disable opening transitions during capture, as a user can in Settings.
   typeof(Studio).GetField("motionMode",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,"Reduced");
   Call<object>("RefreshBackdrop");w.Show();
-  w.Dispatcher.BeginInvoke(new Action(async delegate{try{if(args.Contains("--live"))await LiveChecks();else{await ReleaseChecks();if(!args.Contains("--release-only"))await Run();}}catch(Exception ex){Console.Error.WriteLine(ex);Environment.ExitCode=1;}finally{typeof(Studio).GetField("quitting",F).SetValue(w,true);w.Close();app.Shutdown();}}));
+  w.Dispatcher.BeginInvoke(new Action(async delegate{try{if(args.Contains("--live"))await LiveChecks();else{UpdateChecks();await ReleaseChecks();if(!args.Contains("--release-only"))await Run();}}catch(Exception ex){Console.Error.WriteLine(ex);Environment.ExitCode=1;}finally{typeof(Studio).GetField("quitting",F).SetValue(w,true);w.Close();app.Shutdown();}}));
   app.Run();
  }catch(Exception ex){Console.Error.WriteLine(ex);Environment.ExitCode=1;}}
 }

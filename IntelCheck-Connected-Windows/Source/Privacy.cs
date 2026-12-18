@@ -177,6 +177,7 @@ public partial class Studio {
 
     void ResetProfile() {
         if (toast != null) toast.Close();
+        updateStatus = null;
         d = new Profile { Offline = true };
         showRows = showHistory = showUnreviewed = locked = phoneScanPending = false;
         motionMode = "System"; nextTry = DateTime.MinValue;
@@ -250,8 +251,9 @@ public partial class Studio {
     }
     void ReleaseInfo() {
         var p = new StackPanel();
-        p.Children.Add(T("IntelCheck " + typeof(Studio).Assembly.GetName().Version.ToString(3), 18, White, true));
-        p.Children.Add(T("To update, quit IntelCheck from the tray and run the new IntelCheck-Setup.exe. Setup keeps your profile and restores previous files if replacement fails.", 14, Grey));
+        updatePanel = new StackPanel();
+        p.Children.Add(updatePanel);
+        UpdateCard();
         var buttons = new WrapPanel();
         AddBtn(buttons, "Privacy notice", PrivacyNotice);
         AddBtn(buttons, "Privacy Center", () => Go("Privacy Center"));
